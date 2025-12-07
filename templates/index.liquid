@@ -1,0 +1,38 @@
+<div class="hero-product-container">
+  {% comment %} 
+    This logic automatically pulls the first product found in your store.
+    Ensure 'Lucky Little Devil Keychain' is your only (or first) active product.
+  {% endcomment %}
+  
+  {% assign product = collections.all.products.first %}
+
+  {% if product %}
+    <div class="product-wrapper">
+      <div class="product-image">
+        <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}">
+      </div>
+      
+      <div class="product-details">
+        <span class="brand-tag">THE CRIMSON MARKET PRESENTS</span>
+        <h1>{{ product.title }}</h1>
+        <p class="price">{{ product.price | money }}</p>
+        
+        <div class="product-description">
+          {{ product.description }}
+        </div>
+
+        <form action="/cart/add" method="post" enctype="multipart/form-data" class="add-to-cart-form">
+          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
+          <button type="submit" name="add" class="crimson-btn">
+            ADD TO CART
+          </button>
+        </form>
+      </div>
+    </div>
+  {% else %}
+    <div class="empty-state">
+      <h1>Store Setup Required</h1>
+      <p>Please add the "Lucky Little Devil Keychain" product in your Shopify Admin.</p>
+    </div>
+  {% endif %}
+</div>
