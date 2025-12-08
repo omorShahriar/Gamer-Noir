@@ -1,10 +1,10 @@
 <div
 class="hero-product-container">
   {% comment %} 
-        FIX: Specifically target the Keychain by its handle.
-        Make sure your product handle in Admin is 'lucky-little-devil-keychain'
-        (You can check this in the SEO section at the bottom of the product page)
-    {% endcomment %}
+            FIX: Specifically target the Keychain by its handle.
+            Make sure your product handle in Admin is 'lucky-little-devil-keychain'
+            (You can check this in the SEO section at the bottom of the product page)
+      {% endcomment %}
 
   {% assign product = all_products['lucky-little-devil-keychain'] %}
 
@@ -34,9 +34,9 @@ class="hero-product-container">
         </div>
 
         {% comment %} 
-                    LOGIC FIX: Only show Wallet Toggle for the Keychain 
-                    (Prevent using credits to buy credits)
-                {% endcomment %}
+                              LOGIC FIX: Only show Wallet Toggle for the Keychain 
+                              (Prevent using credits to buy credits)
+                        {% endcomment %}
         {% unless product.tags contains 'credit_topup_100' or product.tags contains 'credit_topup_500' %}
           {% if customer %}
             {% assign user_credit = customer.metafields.custom.store_credit | default: 0.0 %}
@@ -104,7 +104,53 @@ class="hero-product-container">
     </div>
   {% endif %}
 </div>
+<div class="credit-grid-section">
+  <div class="section-header">
+    <h2>TOP UP BALANCE</h2>
+    <p>ACQUIRE DIGITAL CURRENCY FOR EXCLUSIVE DISCOUNTS</p>
+  </div>
 
+  <div class="credit-grid">
+    {% comment %} Loop through products tagged with 'credit_topup' {% endcomment %}
+    {% assign credit_found = false %}
+
+    {% for product in collections.all.products %}
+      {% if product.tags contains 'credit_topup_100' or product.tags contains 'credit_topup_500' %}
+        {% assign credit_found = true %}
+
+        <div class="credit-card-terminal">
+          <div class="terminal-header">
+            <span class="signal-dot"></span>
+            SYSTEM_READY
+          </div>
+
+          <div class="terminal-body">
+            <h3>{{ product.title }}</h3>
+            <div class="terminal-price">{{ product.price | money }}</div>
+            <p class="terminal-desc">
+              Instantly adds ${{ product.price | money_without_currency }} to your Crimson Wallet.
+            </p>
+          </div>
+
+          <form
+            action="/cart/add"
+            method="post"
+            enctype="multipart/form-data">
+            <input
+              type="hidden"
+              name="id"
+              value="{{ product.variants.first.id }}">
+            <button type="submit" class="terminal-btn">INITIATE TRANSFER</button>
+          </form>
+        </div>
+      {% endif %}
+    {% endfor %}
+
+    {% unless credit_found %}
+      <p style="text-align:center; width:100%; color:#666;">No credit packs detected. Please add products with tag 'credit_topup_100' or 'credit_topup_500'.</p>
+    {% endunless %}
+  </div>
+</div>
 <script>
   document.addEventListener('DOMContentLoaded', function() {
     const toggle = document.getElementById('useCreditsToggle');
