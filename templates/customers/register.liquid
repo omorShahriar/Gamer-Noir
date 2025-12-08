@@ -1,0 +1,51 @@
+<div class="account-page-container">
+  <div class="auth-form-card">
+    <h1>NEW OPERATOR</h1>
+    <p class="auth-subtext">Register to initialize your Crimson Wallet.</p>
+
+    {% form 'create_customer' %}
+      {{ form.errors | default_errors }}
+
+      <div class="input-group">
+        <input
+          type="text"
+          name="customer[first_name]"
+          id="FirstName"
+          placeholder="FIRST NAME"
+          autofocus>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="text"
+          name="customer[last_name]"
+          id="LastName"
+          placeholder="LAST NAME">
+      </div>
+
+      <div class="input-group">
+        <input
+          type="email"
+          name="customer[email]"
+          id="Email"
+          placeholder="EMAIL ADDRESS"
+          required>
+      </div>
+
+      <div class="input-group">
+        <input
+          type="password"
+          name="customer[password]"
+          id="CreatePassword"
+          placeholder="PASSWORD"
+          required>
+      </div>
+
+      <button type="submit" class="crimson-btn full-width">REGISTER ID</button>
+
+      <div class="auth-links">
+        <a href="/account/login" class="text-link">ALREADY HAVE AN ID? LOGIN</a>
+      </div>
+    {% endform %}
+  </div>
+</div>

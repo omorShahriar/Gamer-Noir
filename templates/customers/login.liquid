@@ -1,0 +1,86 @@
+<div class="account-page-container">
+  <div class="auth-form-card">
+    <h1>ACCESS TERMINAL</h1>
+    <p class="auth-subtext">Enter credentials to access your Crimson Wallet.</p>
+
+    <div id="CustomerLoginForm">
+      {% form 'customer_login' %}
+
+        {{ form.errors | default_errors }}
+
+        <div class="input-group">
+          <input
+            type="email"
+            name="customer[email]"
+            id="CustomerEmail"
+            placeholder="EMAIL ADDRESS"
+            autocorrect="off"
+            autocapitalize="off"
+            autofocus
+            required>
+        </div>
+
+        <div class="input-group">
+          <input
+            type="password"
+            name="customer[password]"
+            id="CustomerPassword"
+            placeholder="PASSWORD"
+            required>
+        </div>
+
+        <button type="submit" class="crimson-btn full-width">ESTABLISH CONNECTION</button>
+
+        <div class="auth-links">
+          <a href="/account/register" class="text-link">CREATE NEW ID</a>
+          <a
+            href="#recover"
+            id="RecoverPassword"
+            class="text-link">FORGOT PASSWORD?</a>
+        </div>
+
+      {% endform %}
+    </div>
+
+    <div id="RecoverPasswordForm" style="display:none;">
+      <h2>RESET CREDENTIALS</h2>
+      <p>System will send reset instructions.</p>
+      {% form 'recover_customer_password' %}
+        {{ form.errors | default_errors }}
+        {% if form.posted_successfully? %}
+          <span class="hide reset-password-success"></span>
+        {% endif %}
+        <div class="input-group">
+          <input
+            type="email"
+            value=""
+            name="email"
+            id="RecoverEmail"
+            placeholder="EMAIL ADDRESS"
+            autocorrect="off"
+            autocapitalize="off">
+        </div>
+        <button type="submit" class="crimson-btn full-width">SEND INSTRUCTIONS</button>
+        <button
+          type="button"
+          id="HideRecoverPasswordLink"
+          class="text-link cancel-btn">CANCEL</button>
+      {% endform %}
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Simple toggle for the "Forgot Password" form
+  document.getElementById('RecoverPassword').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('CustomerLoginForm').style.display = 'none';
+    document.getElementById('RecoverPasswordForm').style.display = 'block';
+  });
+  document.getElementById('HideRecoverPasswordLink').addEventListener('click', function(e) {
+    e.preventDefault();
+    document.getElementById('CustomerLoginForm').style.display = 'block';
+    document.getElementById('RecoverPasswordForm').style.display = 'none';
+  });
+</script>
