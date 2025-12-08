@@ -5,15 +5,18 @@
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width,initial-scale=1">
     <link rel="canonical" href="{{ canonical_url }}">
-    
+
     <title>{{ page_title }} | Lucky Little Devil</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      rel="preconnect"
+      href="https://fonts.gstatic.com"
+      crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&display=swap" rel="stylesheet">
 
     {{ 'style.css' | asset_url | stylesheet_tag }}
-    
+
     {{ content_for_header }}
   </head>
 
@@ -22,26 +25,22 @@
       <div class="logo-container">
         <a href="/" class="logo-text">LUCKY LITTLE DEVIL</a>
       </div>
+
       <div class="header-right">
-  {% if customer %}
-    <div class="user-wallet static-badge">
-      <span class="wallet-label">CREDITS:</span>
-      <span class="wallet-balance">${{ customer.metafields.custom.store_credit | default: 0.00 }}</span>
-    </div>
+        {% if customer %}
+          <div class="user-wallet static-badge">
+            <span class="wallet-label">CREDITS:</span>
+            <span class="wallet-balance">${{ customer.metafields.custom.store_credit | default: 0.00 }}</span>
+          </div>
 
-    <a href="/account" class="nav-link">ACCOUNT</a>
-  {% else %}
-    <a href="{{ routes.account_login_url }}" class="nav-link">LOGIN</a>
-  {% endif %}
+          <a href="/account" class="nav-link">MY ACCOUNT</a>
 
-  <a href="/cart" class="cart-link">CART ({{ cart.item_count }})</a>
-</div>
+        {% else %}
+          <a href="/account/login" class="nav-link">LOGIN</a>
+        {% endif %}
 
-  {% else %}
-    <a href="{{ routes.account_login_url }}" class="login-link">Login</a>
-  {% endif %}
-  <a href="/cart" class="cart-link">Cart ({{ cart.item_count }})</a>
-</div>
+        <a href="/cart" class="cart-link">CART ({{ cart.item_count }})</a>
+      </div>
     </header>
 
     <main role="main">
