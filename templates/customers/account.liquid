@@ -1,0 +1,66 @@
+<div class="wallet-dashboard-container">
+
+  <div class="wallet-header">
+    <h1>MY CRIMSON WALLET</h1>
+    <a href="{{ routes.account_logout_url }}" class="logout-btn">Log out</a>
+  </div>
+
+  <div class="balance-card">
+    <div class="balance-label">CURRENT BALANCE</div>
+    <div class="balance-amount">
+      ${{ customer.metafields.custom.store_credit.value | default: 0.00 }}</div>
+    <div class="balance-status">ACTIVE ACCOUNT</div>
+  </div>
+
+  <div class="transaction-section">
+    <h2>TRANSACTION HISTORY</h2>
+
+    <div class="transaction-list">
+      <div class="t-row t-header">
+        <div class="t-col">DATE</div>
+        <div class="t-col">ORDER</div>
+        <div class="t-col right">CREDIT USED</div>
+      </div>
+
+      {% paginate customer.orders by 20 %}
+        {% assign has_transactions = false %}
+
+        {% for order in customer.orders %}
+          {% comment %} check if the Devil Pact discount was used {% endcomment %}
+          {% assign is_credit_order = false %}
+          {% assign credit_amount = 0 %}
+
+          {% for discount_application in order.discount_applications %}
+            {% if discount_application.title == 'DEVIL_PACT_25' %}
+              {% assign is_credit_order = true %}
+              {% assign credit_amount = discount_application.total_allocated_amount %}
+            {% endif %}
+          {% endfor %}
+
+          {% if is_credit_order %}
+            {% assign has_transactions = true %}
+            <div class="t-row">
+              <div class="t-col">{{ order.created_at | date: "%b %d, %Y" }}</div>
+              <div class="t-col">
+                <a href="{{ order.customer_url }}" class="order-link">{{ order.name }}</a>
+              </div>
+              <div class="t-col right negative">- {{ credit_amount | money }}</div>
+            </div>
+          {% endif %}
+        {% endfor %}
+
+        {% unless has_transactions %}
+          <div class="empty-history">
+            No credit transactions found yet.
+          </div>
+        {% endunless %}
+
+        {{ paginate | default_pagination }}
+      {% endpaginate %}
+    </div>
+  </div>
+
+  <div class="wallet-footer">
+    <a href="/" class="crimson-btn small-btn">RETURN TO MARKET</a>
+  </div>
+</div>

@@ -257,3 +257,186 @@ input:checked + .slider:before {
   text-decoration: none;
   font-size: 0.9rem;
 }
+
+/* Wallet Dashboard Styles */
+.wallet-dashboard-container {
+  max-width: 800px;
+  margin: 100px auto;
+  padding: 20px;
+}
+
+.wallet-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+  border-bottom: 1px solid #333;
+  padding-bottom: 20px;
+}
+
+.wallet-header h1 {
+  font-size: 2rem;
+  margin: 0;
+  letter-spacing: 2px;
+}
+
+.logout-btn {
+  color: #666;
+  text-decoration: none;
+  font-size: 0.9rem;
+  transition: color 0.3s;
+}
+
+.logout-btn:hover {
+  color: var(--accent-color);
+}
+
+/* Balance Card */
+.balance-card {
+  background: linear-gradient(145deg, #111, #0a0a0a);
+  border: 1px solid #333;
+  border-left: 5px solid var(--accent-color);
+  padding: 40px;
+  border-radius: 15px;
+  text-align: center;
+  margin-bottom: 50px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+  position: relative;
+  overflow: hidden;
+}
+
+.balance-card::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: radial-gradient(
+    circle at center,
+    rgba(199, 31, 46, 0.1) 0%,
+    transparent 70%
+  );
+  pointer-events: none;
+}
+
+.balance-label {
+  font-size: 0.9rem;
+  color: #888;
+  letter-spacing: 2px;
+  margin-bottom: 10px;
+}
+
+.balance-amount {
+  font-size: 4rem;
+  font-weight: 600;
+  color: var(--text-color);
+  text-shadow: 0 0 20px rgba(199, 31, 46, 0.5);
+}
+
+.balance-status {
+  font-size: 0.8rem;
+  color: var(--accent-color);
+  margin-top: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* Transaction List */
+.transaction-section h2 {
+  font-size: 1.2rem;
+  color: #666;
+  margin-bottom: 20px;
+  text-transform: uppercase;
+}
+
+.transaction-list {
+  background: #050505;
+  border: 1px solid #222;
+  border-radius: 10px;
+  padding: 20px;
+}
+
+.t-row {
+  display: flex;
+  justify-content: space-between;
+  padding: 15px 0;
+  border-bottom: 1px solid #222;
+}
+
+.t-row:last-child {
+  border-bottom: none;
+}
+
+.t-header {
+  font-weight: 600;
+  color: #888;
+  border-bottom: 2px solid #333;
+  padding-bottom: 10px;
+  font-size: 0.8rem;
+  letter-spacing: 1px;
+}
+
+.t-col {
+  flex: 1;
+}
+
+.t-col.right {
+  text-align: right;
+}
+
+.negative {
+  color: var(--accent-color);
+}
+
+.order-link {
+  color: var(--text-color);
+  text-decoration: none;
+}
+
+.order-link:hover {
+  text-decoration: underline;
+}
+
+.empty-history {
+  padding: 30px;
+  text-align: center;
+  color: #444;
+  font-style: italic;
+}
+
+.small-btn {
+  display: inline-block;
+  width: auto;
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1rem;
+}
+
+.wallet-footer {
+  text-align: center;
+}
+
+/* Login Prompt Styling */
+.login-prompt {
+  margin-bottom: 30px; /* Adds the breathing room above the button */
+  color: #aaaaaa; /* Soft grey text ensures readability on black */
+  font-size: 0.95rem;
+  letter-spacing: 0.5px;
+  font-family: var(--font-main);
+  display: inline-block; /* Ensures margin works correctly */
+  width: 100%;
+}
+
+.login-prompt a {
+  color: var(--accent-color); /* Uses your Crimson Red (#c71f2e) */
+  text-decoration: none;
+  font-weight: 700;
+  position: relative;
+  transition: all 0.3s ease;
+}
+
+.login-prompt a:hover {
+  text-shadow: 0 0 10px rgba(199, 31, 46, 0.6); /* Adds a "Neon Glow" effect on hover */
+  color: #fff; /* Turns white when hovered for high contrast */
+}
