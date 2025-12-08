@@ -23,13 +23,19 @@
         <a href="/" class="logo-text">LUCKY LITTLE DEVIL</a>
       </div>
       <div class="header-right">
-        {% if customer %}
-          <div class="user-wallet">
-            <span class="wallet-label">CREDITS:</span>
-            <span class="wallet-balance">${{ customer.metafields.custom.store_credit | default: 0.00 }}
+  {% if customer %}
+    <div class="user-wallet static-badge">
+      <span class="wallet-label">CREDITS:</span>
+      <span class="wallet-balance">${{ customer.metafields.custom.store_credit | default: 0.00 }}</span>
+    </div>
 
-        </span>
-      </div>
+    <a href="/account" class="nav-link">ACCOUNT</a>
+  {% else %}
+    <a href="{{ routes.account_login_url }}" class="nav-link">LOGIN</a>
+  {% endif %}
+
+  <a href="/cart" class="cart-link">CART ({{ cart.item_count }})</a>
+</div>
 
   {% else %}
     <a href="{{ routes.account_login_url }}" class="login-link">Login</a>

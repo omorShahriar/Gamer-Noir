@@ -38,11 +38,6 @@ body {
   letter-spacing: 1px;
 }
 
-.cart-link {
-  color: var(--text-color);
-  text-decoration: none;
-}
-
 /* Hero / Product Area */
 .hero-product-container {
   min-height: 100vh;
@@ -146,6 +141,25 @@ h1 {
   }
 }
 
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 25px; /* Adds consistent spacing between all items */
+}
+
+/* Static Credit Badge (No longer looks like a link) */
+.user-wallet.static-badge {
+  display: inline-flex;
+  align-items: center;
+  border: 1px solid #333;
+  background: rgba(20, 20, 20, 0.8);
+  padding: 6px 14px;
+  border-radius: 4px; /* Slightly squarer for a "Tech" feel */
+  font-size: 0.85rem;
+  cursor: default; /* Shows regular cursor so users know not to click */
+  user-select: none;
+}
+
 /* Wallet & Credit System */
 .user-wallet {
   display: inline-block;
@@ -158,14 +172,16 @@ h1 {
 }
 
 .wallet-label {
-  color: #888;
+  color: #666;
   font-size: 0.7rem;
-  margin-right: 5px;
+  margin-right: 8px;
+  letter-spacing: 1px;
 }
 
 .wallet-balance {
-  color: var(--text-color);
-  font-weight: bold;
+  color: var(--accent-color); /* The balance stays Red */
+  font-weight: 700;
+  letter-spacing: 0.5px;
 }
 
 .credit-system-container {
@@ -725,4 +741,23 @@ input:checked + .slider:before {
   background: var(--accent-color);
   color: #000;
   border-top-color: var(--accent-color);
+}
+
+/* Navigation Links (Account, Login, Cart) */
+.nav-link,
+.cart-link {
+  color: #fff;
+  text-decoration: none;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition: color 0.2s ease;
+  position: relative;
+}
+
+.nav-link:hover,
+.cart-link:hover {
+  color: var(--accent-color);
+  text-shadow: 0 0 8px rgba(199, 31, 46, 0.5);
 }
