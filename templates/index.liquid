@@ -1,9 +1,10 @@
-<div class="hero-product-container">
+<div
+class="hero-product-container">
   {% comment %} 
-    This logic automatically pulls the first product found in your store.
-    Ensure 'Lucky Little Devil Keychain' is your only (or first) active product.
-  {% endcomment %}
-  
+            This logic automatically pulls the first product found in your store.
+            Ensure 'Lucky Little Devil Keychain' is your only (or first) active product.
+      {% endcomment %}
+
   {% assign product = collections.all.products.first %}
 
   {% if product %}
@@ -11,19 +12,96 @@
       <div class="product-image">
         <img src="{{ product.featured_image | img_url: '800x' }}" alt="{{ product.title }}">
       </div>
-      
+
       <div class="product-details">
         <span class="brand-tag">THE CRIMSON MARKET PRESENTS</span>
         <h1>{{ product.title }}</h1>
         <p class="price">{{ product.price | money }}</p>
-        
+
         <div class="product-description">
           {{ product.description }}
         </div>
+        {% if customer %}
+          {% assign user_credit = customer.metafields.custom.store_credit | default: 0.0 %}
+          {% assign product_price = product.price | divided_by: 100.0 %}
+          {% assign max_discount = product_price | times: 0.25 %}
 
-        <form action="/cart/add" method="post" enctype="multipart/form-data" class="add-to-cart-form">
-          <input type="hidden" name="id" value="{{ product.variants.first.id }}">
-          <button type="submit" name="add" class="crimson-btn">
+          <div class="credit-system-container">
+            <div class="credit-header">
+              <span>AVAILABLE CREDITS: ${{ user_credit }}</span>
+            </div>
+
+            {% if user_credit >= max_discount %}
+              <div class="credit-toggle-wrapper">
+                <label class="switch">
+                  <input type="checkbox" id="useCreditsToggle">
+                  <span class="slider round"></span>
+                </label>
+                <div class="credit-text">
+                  <span class="highlight">Use ${{ max_discount | round: 2 }} credit</span>
+                  to save 25%
+                </div>
+              </div>
+              <p id="discount-message" style="display:none; color: #c71f2e; font-size: 0.8rem; margin-top: 5px;">
+                Effect: Price drops to
+                <strong>${{ product_price | minus: max_discount | round: 2 }}</strong>
+              </p>
+            {% else %}
+              <div class="insufficient-credits">
+                Not enough credits for max discount (Need ${{ max_discount | round: 2 }})
+              </div>
+            {% endif %}
+          </div>
+        {% else %}
+          <div class="login-prompt">
+            <a href="/account/login">Login</a>
+            to use Store Credits.
+          </div>
+        {% endif %}
+
+        <script>
+          document.addEventListener('DOMContentLoaded', function() {
+            const toggle = document.getElementById('useCreditsToggle');
+            const msg = document.getElementById('discount-message');
+            const form = document.querySelector('.add-to-cart-form');
+            
+            if(toggle && form) {
+              toggle.addEventListener('change', function() {
+                if(this.checked) {
+                  msg.style.display = 'block';
+                  // Inject the discount code into the form action logic
+                  // Since we can't easily modify the cart action, we will redirect to checkout with discount
+                  form.setAttribute('data-use-credit', 'true');
+                } else {
+                  msg.style.display = 'none';
+                  form.removeAttribute('data-use-credit');
+                }
+              });
+            
+              form.addEventListener('submit', function(e) {
+                if(form.getAttribute('data-use-credit') === 'true') {
+                  e.preventDefault();
+                  // This creates a cart permalink with the discount code applied immediately
+                  const variantId = form.querySelector('[name="id"]').value;
+                  window.location.href = `/cart/${variantId}:1?discount=DEVIL_PACT_25`;
+                }
+              });
+            }
+          });
+        </script>
+        <form
+          action="/cart/add"
+          method="post"
+          enctype="multipart/form-data"
+          class="add-to-cart-form">
+          <input
+            type="hidden"
+            name="id"
+            value="{{ product.variants.first.id }}">
+          <button
+            type="submit"
+            name="add"
+            class="crimson-btn">
             ADD TO CART
           </button>
         </form>
