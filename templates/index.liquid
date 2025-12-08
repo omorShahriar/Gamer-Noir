@@ -1,11 +1,22 @@
 <div
 class="hero-product-container">
   {% comment %} 
-            This logic automatically pulls the first product found in your store.
-            Ensure 'Lucky Little Devil Keychain' is your only (or first) active product.
-      {% endcomment %}
+        FIX: Specifically target the Keychain by its handle.
+        Make sure your product handle in Admin is 'lucky-little-devil-keychain'
+        (You can check this in the SEO section at the bottom of the product page)
+    {% endcomment %}
 
-  {% assign product = collections.all.products.first %}
+  {% assign product = all_products['lucky-little-devil-keychain'] %}
+
+  {% comment %} Fallback: If handle is wrong, try to find it by title {% endcomment %}
+  {% unless product.title %}
+    {% for p in collections.all.products %}
+      {% if p.title contains 'Lucky Little Devil' %}
+        {% assign product = p %}
+        {% break %}
+      {% endif %}
+    {% endfor %}
+  {% endunless %}
 
   {% if product %}
     <div class="product-wrapper">
@@ -21,74 +32,51 @@ class="hero-product-container">
         <div class="product-description">
           {{ product.description }}
         </div>
-        {% if customer %}
-          {% assign user_credit = customer.metafields.custom.store_credit | default: 0.0 %}
-          {% assign product_price = product.price | divided_by: 100.0 %}
-          {% assign max_discount = product_price | times: 0.25 %}
 
-          <div class="credit-system-container">
-            <div class="credit-header">
-              <span>AVAILABLE CREDITS: ${{ user_credit }}</span>
-            </div>
+        {% comment %} 
+                    LOGIC FIX: Only show Wallet Toggle for the Keychain 
+                    (Prevent using credits to buy credits)
+                {% endcomment %}
+        {% unless product.tags contains 'credit_topup_100' or product.tags contains 'credit_topup_500' %}
+          {% if customer %}
+            {% assign user_credit = customer.metafields.custom.store_credit | default: 0.0 %}
+            {% assign product_price = product.price | divided_by: 100.0 %}
+            {% assign max_discount = product_price | times: 0.25 %}
 
-            {% if user_credit >= max_discount %}
-              <div class="credit-toggle-wrapper">
-                <label class="switch">
-                  <input type="checkbox" id="useCreditsToggle">
-                  <span class="slider round"></span>
-                </label>
-                <div class="credit-text">
-                  <span class="highlight">Use ${{ max_discount | round: 2 }} credit</span>
-                  to save 25%
+            <div class="credit-system-container">
+              <div class="credit-header">
+                <span>AVAILABLE CREDITS: ${{ user_credit }}</span>
+              </div>
+
+              {% if user_credit >= max_discount %}
+                <div class="credit-toggle-wrapper">
+                  <label class="switch">
+                    <input type="checkbox" id="useCreditsToggle">
+                    <span class="slider round"></span>
+                  </label>
+                  <div class="credit-text">
+                    <span class="highlight">Use ${{ max_discount | round: 2 }} credit</span>
+                    to save 25%
+                  </div>
                 </div>
-              </div>
-              <p id="discount-message" style="display:none; color: #c71f2e; font-size: 0.8rem; margin-top: 5px;">
-                Effect: Price drops to
-                <strong>${{ product_price | minus: max_discount | round: 2 }}</strong>
-              </p>
-            {% else %}
-              <div class="insufficient-credits">
-                Not enough credits for max discount (Need ${{ max_discount | round: 2 }})
-              </div>
-            {% endif %}
-          </div>
-        {% else %}
-          <div class="login-prompt">
-            <a href="/account/login">Login</a>
-            to use Store Credits.
-          </div>
-        {% endif %}
+                <p id="discount-message" style="display:none; color: #c71f2e; font-size: 0.8rem; margin-top: 5px;">
+                  Effect: Price drops to
+                  <strong>${{ product_price | minus: max_discount | round: 2 }}</strong>
+                </p>
+              {% else %}
+                <div class="insufficient-credits">
+                  Not enough credits for max discount (Need ${{ max_discount | round: 2 }})
+                </div>
+              {% endif %}
+            </div>
+          {% else %}
+            <div class="login-prompt">
+              <a href="/account/login">Login</a>
+              to use Store Credits.
+            </div>
+          {% endif %}
+        {% endunless %}
 
-        <script>
-          document.addEventListener('DOMContentLoaded', function() {
-            const toggle = document.getElementById('useCreditsToggle');
-            const msg = document.getElementById('discount-message');
-            const form = document.querySelector('.add-to-cart-form');
-            
-            if(toggle && form) {
-              toggle.addEventListener('change', function() {
-                if(this.checked) {
-                  msg.style.display = 'block';
-                  // Inject the discount code into the form action logic
-                  // Since we can't easily modify the cart action, we will redirect to checkout with discount
-                  form.setAttribute('data-use-credit', 'true');
-                } else {
-                  msg.style.display = 'none';
-                  form.removeAttribute('data-use-credit');
-                }
-              });
-            
-              form.addEventListener('submit', function(e) {
-                if(form.getAttribute('data-use-credit') === 'true') {
-                  e.preventDefault();
-                  // This creates a cart permalink with the discount code applied immediately
-                  const variantId = form.querySelector('[name="id"]').value;
-                  window.location.href = `/cart/${variantId}:1?discount=DEVIL_PACT_25`;
-                }
-              });
-            }
-          });
-        </script>
         <form
           action="/cart/add"
           method="post"
@@ -109,8 +97,38 @@ class="hero-product-container">
     </div>
   {% else %}
     <div class="empty-state">
-      <h1>Store Setup Required</h1>
-      <p>Please add the "Lucky Little Devil Keychain" product in your Shopify Admin.</p>
+      <h1>Product Not Found</h1>
+      <p>Please ensure the product handle is set to
+        <strong>lucky-little-devil-keychain</strong>
+        in Shopify Admin.</p>
     </div>
   {% endif %}
 </div>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function() {
+    const toggle = document.getElementById('useCreditsToggle');
+    const msg = document.getElementById('discount-message');
+    const form = document.querySelector('.add-to-cart-form');
+  
+    if(toggle && form) {
+      toggle.addEventListener('change', function() {
+        if(this.checked) {
+          msg.style.display = 'block';
+          form.setAttribute('data-use-credit', 'true');
+        } else {
+          msg.style.display = 'none';
+          form.removeAttribute('data-use-credit');
+        }
+      });
+  
+      form.addEventListener('submit', function(e) {
+        if(form.getAttribute('data-use-credit') === 'true') {
+          e.preventDefault();
+          const variantId = form.querySelector('[name="id"]').value;
+          window.location.href = `/cart/${variantId}:1?discount=DEVIL_PACT_25`;
+        }
+      });
+    }
+  });
+</script>

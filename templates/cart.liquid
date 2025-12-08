@@ -1,0 +1,100 @@
+<div class="cart-screen">
+  <div class="cart-header">
+    <h1>YOUR INVENTORY</h1>
+    <a href="/" class="continue-shopping">← RETURN TO MARKET</a>
+  </div>
+
+  {% if cart.item_count > 0 %}
+    <form
+      action="/cart"
+      method="post"
+      novalidate
+      class="cart-form">
+
+      <div class="cart-items-grid">
+        <div class="c-row header">
+          <div class="c-col product-col">ITEM</div>
+          <div class="c-col qty-col">QTY</div>
+          <div class="c-col total-col">PRICE</div>
+        </div>
+
+        {% for item in cart.items %}
+          <div class="c-row item-row">
+
+            <div class="c-col product-col">
+              <div class="item-wrapper">
+                <img
+                  src="{{ item | img_url: '100x' }}"
+                  alt="{{ item.title }}"
+                  class="item-thumb">
+                <div class="item-details">
+                  <a href="{{ item.url }}" class="item-title">{{ item.product.title }}</a>
+                  <p class="item-variant">{{ item.variant.title }}</p>
+                  <a href="/cart/change?line={{ forloop.index }}&amp;quantity=0" class="remove-btn">
+                    [DISCARD]
+                  </a>
+                </div>
+              </div>
+            </div>
+
+            <div class="c-col qty-col">
+              <input
+                type="number"
+                name="updates[]"
+                id="updates_{{ item.key }}"
+                value="{{ item.quantity }}"
+                min="0"
+                class="qty-input">
+            </div>
+
+            <div class="c-col total-col">
+              {% if item.original_line_price != item.final_line_price %}
+                <span class="slashed-price">{{ item.original_line_price | money }}</span>
+                <span class="sale-price">{{ item.final_line_price | money }}</span>
+              {% else %}
+                {{ item.original_line_price | money }}
+              {% endif %}
+            </div>
+
+          </div>
+        {% endfor %}
+      </div>
+
+      <div class="cart-footer">
+
+        {% if cart.total_discounts > 0 %}
+          <div class="discount-display">
+            <span class="pact-active">DEVIL'S PACT APPLIED</span>
+            <span class="discount-amount">-{{ cart.total_discounts | money }}</span>
+          </div>
+        {% endif %}
+
+        <div class="cart-summary">
+          <div class="subtotal">
+            <span>SUBTOTAL:</span>
+            <span class="final-price">{{ cart.total_price | money }}</span>
+          </div>
+          <p class="shipping-txt">Shipping calculated at checkout.</p>
+
+          <div class="cart-actions">
+            <button
+              type="submit"
+              name="update"
+              class="crimson-btn outline">UPDATE QTY</button>
+            <button
+              type="submit"
+              name="checkout"
+              class="crimson-btn">SECURE CHECKOUT</button>
+          </div>
+        </div>
+      </div>
+
+    </form>
+  {% else %}
+    <div class="empty-state-cart">
+      <h2>YOUR INVENTORY IS EMPTY</h2>
+      <p>Acquire credits or gear to continue.</p>
+      <a href="/" class="crimson-btn">BROWSE ITEMS</a>
+    </div>
+  {% endif %}
+</div>
