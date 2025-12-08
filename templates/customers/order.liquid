@@ -1,0 +1,30 @@
+<div class="wallet-dashboard-container">
+  <div class="wallet-header">
+    <h1>ORDER {{ order.name }}</h1>
+    <a href="/account" class="logout-btn">← Back to Wallet</a>
+  </div>
+
+  <div class="balance-card" style="padding: 20px; text-align:left;">
+    <div class="balance-label">STATUS: {{ order.financial_status_label }} / {{ order.fulfillment_status_label }}</div>
+    <div class="balance-label">DATE: {{ order.created_at | date: "%B %d, %Y" }}</div>
+  </div>
+
+  <div class="transaction-section">
+    <div class="transaction-list">
+      {% for line_item in order.line_items %}
+        <div class="t-row">
+          <div class="t-col">{{ line_item.title }}</div>
+          <div class="t-col right">{{ line_item.final_line_price | money }}</div>
+        </div>
+      {% endfor %}
+      <div class="t-row" style="border-top: 2px solid #333;">
+        <div class="t-col">
+          <strong>TOTAL</strong>
+        </div>
+        <div class="t-col right">
+          <strong>{{ order.total_price | money }}</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

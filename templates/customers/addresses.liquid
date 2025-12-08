@@ -1,0 +1,36 @@
+<div class="wallet-dashboard-container">
+  <div class="wallet-header">
+    <h1>ADDRESS BOOK</h1>
+    <a href="/account" class="logout-btn">← Back to Wallet</a>
+  </div>
+
+  <div class="transaction-section">
+    <div class="transaction-list">
+      {% for address in customer.addresses %}
+        <div class="t-row">
+          <div class="t-col">
+            <strong>{{ address.first_name }} {{ address.last_name }}</strong><br>
+            {{ address.street }}<br>
+            {{ address.city }}, {{ address.province_code }} {{ address.zip }}
+          </div>
+          <div class="t-col right">
+            {% if address == customer.default_address %}
+              <span class="pact-active">DEFAULT</span>
+            {% endif %}
+            <form method="post" action="/account/addresses/{{ address.id }}">
+              <input
+                type="hidden"
+                name="_method"
+                value="delete">
+              <button type="submit" class="remove-btn">DELETE</button>
+            </form>
+          </div>
+        </div>
+      {% endfor %}
+
+      <div class="empty-history" style="border-top:1px solid #333;">
+        <a href="/account/addresses/new" class="crimson-btn small-btn">ADD NEW ADDRESS</a>
+      </div>
+    </div>
+  </div>
+</div>
